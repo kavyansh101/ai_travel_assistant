@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Agent & Agent Matchmaker</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-container" class="login-container active">
+        <div class="login-card glass-panel">
+            <div class="login-header">
+                <i class="fa-solid fa-compass logo-icon login-logo"></i>
+                <h2>Vagabond AI</h2>
+                <p>Sign in to unlock personalized travel planning</p>
+            </div>
+            <form id="login-form" onsubmit="event.preventDefault();">
+                <div class="input-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" class="text-input" placeholder="e.g. admin or traveler" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="text-input" placeholder="••••••••" required>
+                </div>
+                <div id="login-error-msg" class="login-error" style="display: none;">
+                    <i class="fa-solid fa-circle-exclamation"></i> Invalid username or password
+                </div>
+                <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                    Sign In
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>Credentials: <code>admin</code> / <code>password123</code> or <code>traveler</code> / <code>explore</code></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: none;">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-compass logo-icon"></i>
+                <h1 class="logo-text">
+                    Vagabond AI
+                    <span>Travel Concierge</span>
+                </h1>
+            </div>
+            
+            <nav style="display: flex; flex-grow: 1; flex-direction: column;">
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-target="planner-section" id="nav-planner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Travel Planner</span>
+                    </li>
+                    <li class="nav-item" data-target="dashboard-section" id="nav-dashboard">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Trip Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-target="agents-section" id="nav-agents">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Agent Matchmaker</span>
+                    </li>
+                    <li class="nav-item" data-target="chat-section" id="nav-chat">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>AI Assistant</span>
+                    </li>
+                    <li class="nav-item" data-target="settings-section" id="nav-settings">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Settings</span>
+                    </li>
+                    <li class="nav-item" id="nav-logout" style="margin-top: auto; color: var(--danger);">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="nav-footer">
+                <div id="connection-badge" class="offline-badge">
+                    Offline Simulator
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Section 1: Travel Planner Wizard -->
+            <section id="planner-section" class="content-section active">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Design Your Escape</h2>
+                        <p class="section-subtitle">Let our AI build a tailor-made itinerary and match you with specialized travel agents.</p>
+                    </div>
+                </div>
+                
+                <div class="wizard-card glass-panel">
+                    <!-- Progress Steps -->
+                    <div class="wizard-steps">
+                        <div class="step-indicator active" data-step="1">1</div>
+                        <div class="step-indicator" data-step="2">2</div>
+                        <div class="step-indicator" data-step="3">3</div>
+                        <div class="step-indicator" data-step="4">4</div>
+                        <div class="step-indicator" data-step="5">5</div>
+                    </div>
+                    
+                    <form id="wizard-form" onsubmit="event.preventDefault();">
+                        
+                        <!-- Step 1: Vibe / Style -->
+                        <div class="wizard-step-content active" data-step="1">
+                            <h3>Choose your travel vibe</h3>
+                            <div class="option-grid">
+                                <div class="vibe-card selected" data-vibe="Adventure">
+                                    <i class="fa-solid fa-mountain-climbing"></i>
+                                    <h4>Adventure</h4>
+                                </div>
+                                <div class="vibe-card" data-vibe="Beach/Relaxation">
+                                    <i class="fa-solid fa-umbrella-beach"></i>
+                                    <h4>Beach / Relax</h4>
+                                </div>
+                                <div class="vibe-card" data-vibe="Culture/History">
+                                    <i class="fa-solid fa-landmark"></i>
+                                    <h4>Culture / History</h4>
+                                </div>
+                                <div class="vibe-card" data-vibe="Nature/Eco-tourism">
+                                    <i class="fa-solid fa-leaf"></i>
+                                    <h4>Eco-tourism</h4>
+                                </div>
+                                <div class="vibe-card" data-vibe="Culinary">
+                                    <i class="fa-solid fa-utensils"></i>
+                                    <h4>Culinary</h4>
+                                </div>
+                                <div class="vibe-card" data-vibe="Nightlife">
+                                    <i class="fa-solid fa-martini-glass-citrus"></i>
+                                    <h4>Nightlife</h4>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Duration -->
+                        <div class="wizard-step-content" data-step="2">
+                            <h3>How long is your journey?</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Select the duration of your trip in days.</p>
+                            <div class="slider-container">
+                                <div class="slider-info">
+                                    <span>Duration</span>
+                                    <span id="duration-display" class="slider-val">5 Days</span>
+                                </div>
+                                <input type="range" id="trip-duration" class="custom-range" min="3" max="10" value="5">
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Budget -->
+                        <div class="wizard-step-content" data-step="3">
+                            <h3>What is your budget tier?</h3>
+                            <div class="option-grid">
+                                <div class="vibe-card" data-budget="Backpacker">
+                                    <i class="fa-solid fa-wallet"></i>
+                                    <h4>Backpacker</h4>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Budget-friendly, local stays</p>
+                                </div>
+                                <div class="vibe-card selected" data-budget="Moderate">
+                                    <i class="fa-solid fa-coins"></i>
+                                    <h4>Moderate</h4>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Comfortable hotels, tours</p>
+                                </div>
+                                <div class="vibe-card" data-budget="Luxury">
+                                    <i class="fa-solid fa-gem"></i>
+                                    <h4>Luxury</h4>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Fine-dining, 5-star resorts</p>
+                                </div>
+                                <div class="vibe-card" data-budget="Ultra-Luxury">
+                                    <i class="fa-solid fa-crown"></i>
+                                    <h4>Ultra-Luxury</h4>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Private transfers, VIP access</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4: Companions -->
+                        <div class="wizard-step-content" data-step="4">
+                            <h3>Who is traveling with you?</h3>
+                            <div class="option-grid">
+                                <div class="party-card selected" data-party="Solo">
+                                    <i class="fa-solid fa-user"></i>
+                                    <h4>Solo</h4>
+                                </div>
+                                <div class="party-card" data-party="Couple">
+                                    <i class="fa-solid fa-user-friends"></i>
+                                    <h4>Couple</h4>
+                                </div>
+                                <div class="party-card" data-party="Family">
+                                    <i class="fa-solid fa-people-roof"></i>
+                                    <h4>Family</h4>
+                                </div>
+                                <div class="party-card" data-party="Friends">
+                                    <i class="fa-solid fa-users"></i>
+                                    <h4>Friends Group</h4>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 5: Interests & Generate -->
+                        <div class="wizard-step-content" data-step="5">
+                            <h3>Any specific interests or notes?</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">E.g. vegetarian dining, historic museums, hiking trails, shopping, surfing...</p>
+                            <div class="input-group">
+                                <label for="interests-input">Custom travel requests</label>
+                                <textarea id="interests-input" class="text-input" rows="4" placeholder="I would love to explore historical landmarks and eat delicious local seafood..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Navigation -->
+                        <div class="wizard-actions">
+                            <button type="button" id="prev-btn" class="btn btn-secondary" disabled>
+                                <i class="fa-solid fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" id="next-btn" class="btn btn-primary">
+                                Next <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- Section 2: Trip Dashboard -->
+            <section id="dashboard-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Your Tailored Journey</h2>
+                        <p class="section-subtitle">A customized itinerary made specifically for you.</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="document.getElementById('nav-planner').click();">
+                        <i class="fa-solid fa-rotate-left"></i> Re-plan Trip
+                    </button>
+                </div>
+                
+                <!-- If No Recommendation Yet -->
+                <div id="no-dashboard-view" class="glass-panel" style="text-align: center; padding: 4rem 2rem;">
+                    <i class="fa-solid fa-compass-drafting" style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1.5rem; display: block;"></i>
+                    <h3>No Journey Designed Yet</h3>
+                    <p style="color: var(--text-muted); margin: 0.5rem 0 1.5rem 0; font-size: 0.95rem;">Complete the Travel Planner wizard to generate your custom travel details.</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('nav-planner').click();">Start Planning</button>
+                </div>
+                
+                <!-- Main Dashboard Grid -->
+                <div id="dashboard-view" class="dashboard-grid" style="display: none;">
+                    
+                    <!-- Left Columns: Hero & Timeline -->
+                    <div>
+                        <!-- Destination Hero Card -->
+                        <div class="dest-hero-card glass-panel">
+                            <div class="dest-title-wrap">
+                                <div class="dest-badge">Recommended Destination</div>
+                                <h3 id="dest-name" class="dest-name">Bali</h3>
+                                <p id="dest-country" class="dest-country">Indonesia</p>
+                                <p id="dest-tagline" class="dest-tagline">"The Island of the Gods, featuring forested volcanic mountains and sandy coasts"</p>
+                                <p id="dest-desc" class="dest-desc">Bali is a stunning tropical island rich in culture, historical temples, and natural forests. Ideal for your adventurous spirit.</p>
+                                
+                                <div class="dest-meta">
+                                    <div class="meta-item">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                        <div>
+                                            <span>Best Time To Visit</span>
+                                            <p id="dest-best-time">April to October</p>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fa-solid fa-users"></i>
+                                        <div>
+                                            <span>Travel Party</span>
+                                            <p id="dest-party">Solo</p>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fa-solid fa-credit-card"></i>
+                                        <div>
+                                            <span>Budget Level</span>
+                                            <p id="dest-budget-tier">Moderate</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Itinerary Timeline -->
+                        <div class="timeline-card glass-panel">
+                            <h3 class="timeline-title">Day-by-Day Timeline</h3>
+                            <div id="timeline-container" class="timeline">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Sidebar Panels -->
+                    <div class="info-sidebar">
+                        
+                        <!-- Estimated Budget Breakdown (SVG Chart) -->
+                        <div class="sidebar-panel glass-panel">
+                            <h4 class="panel-title"><i class="fa-solid fa-pie-chart"></i> Budget Estimate</h4>
+                            <div class="total-budget-banner">
+                                <span>Estimated Trip Cost</span>
+                                <p id="total-budget-amount">$750</p>
+                            </div>
+                            <div class="chart-container">
+                                <svg width="150" height="150" viewBox="0 0 100 100" id="budget-chart">
+                                    <!-- Dynamic Pie/Donut Chart slices -->
+                                </svg>
+                                <div id="chart-legend" class="budget-legend">
+                                    <!-- Dynamic Legend -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Packing Checklist -->
+                        <div class="sidebar-panel glass-panel">
+                            <h4 class="panel-title"><i class="fa-solid fa-suitcase"></i> Recommended Packing</h4>
+                            <ul id="packing-list" class="checklist">
+                                <!-- Loaded dynamically -->
+                            </ul>
+                        </div>
+                        
+                        <!-- Cuisine to Try -->
+                        <div class="sidebar-panel glass-panel">
+                            <h4 class="panel-title"><i class="fa-solid fa-bowl-food"></i> Local Cuisine To Try</h4>
+                            <div id="cuisine-container" class="cuisine-list">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 3: Agent Matchmaker -->
+            <section id="agents-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Specialist Agent Matchmaker</h2>
+                        <p class="section-subtitle">Direct access to professional human travel agents with local expertise in your selected destination.</p>
+                    </div>
+                </div>
+                
+                <div id="no-agents-view" class="glass-panel" style="text-align: center; padding: 4rem 2rem;">
+                    <i class="fa-solid fa-id-card-clip" style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1.5rem; display: block;"></i>
+                    <h3>No Matching Experts Yet</h3>
+                    <p style="color: var(--text-muted); margin: 0.5rem 0 1.5rem 0; font-size: 0.95rem;">Build your travel plan first to see matched specialized travel agents.</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('nav-planner').click();">Go to Planner</button>
+                </div>
+                
+                <div id="agents-view" class="agent-grid" style="display: none;">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+            
+            <!-- Section 4: AI Travel Assistant Chatbot -->
+            <section id="chat-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">AI Travel Assistant</h2>
+                        <p class="section-subtitle">Converse with our AI Travel Agent to customize itinerary steps, get packing lists, and clarify travel queries.</p>
+                    </div>
+                </div>
+                
+                <div class="chat-container-panel glass-panel">
+                    <!-- Left Chat Box -->
+                    <div class="chat-box">
+                        <div id="chat-messages-container" class="chat-messages">
+                            <!-- Welcome bubble -->
+                            <div class="message-bubble assistant">
+                                Hello! I'm your AI Travel Assistant. Have questions about your upcoming trip or need custom recommendations? Ask me anything!
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-area">
+                            <button id="voice-btn" class="mic-btn" title="Speak to assistant">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <input type="text" id="chat-message-input" class="chat-input" placeholder="Ask about safety, custom schedules, local phrases...">
+                            <button id="send-chat-btn" class="chat-send-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Suggestions Guide panel -->
+                    <div class="chat-guide-panel" style="border-left: 1px solid var(--border-color)">
+                        <h4 class="panel-title" style="font-size: 1rem;"><i class="fa-solid fa-lightbulb"></i> Suggested Prompts</h4>
+                        <ul class="chat-guide-list">
+                            <li class="chat-guide-item" onclick="sendSuggestedChat('Suggest a detailed packing checklist')">
+                                "Suggest a detailed packing checklist"
+                            </li>
+                            <li class="chat-guide-item" onclick="sendSuggestedChat('What local dishes must I try?')">
+                                "What local dishes must I try?"
+                            </li>
+                            <li class="chat-guide-item" onclick="sendSuggestedChat('Is it safe for solo travelers?')">
+                                "Is it safe for solo travelers?"
+                            </li>
+                            <li class="chat-guide-item" onclick="sendSuggestedChat('What is the best way to get around?')">
+                                "What is the best way to get around?"
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 5: Settings -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Concierge Settings</h2>
+                        <p class="section-subtitle">Manage connection credentials, simulation options, and assistant parameters.</p>
+                    </div>
+                </div>
+                
+                <div class="settings-panel glass-panel">
+                    
+                    <!-- API Key Settings -->
+                    <div class="settings-group">
+                        <h3 class="settings-title">Gemini API Integration</h3>
+                        <p class="settings-desc">Provide your Google Gemini API Key to enable real-time customized itineraries and smart conversational assistant capabilities.</p>
+                        <div class="input-group">
+                            <label for="settings-api-key">Gemini API Key</label>
+                            <input type="password" id="settings-api-key" class="text-input" placeholder="AIzaSy...">
+                        </div>
+                    </div>
+                    
+                    <!-- Toggle Modes -->
+                    <div class="settings-group">
+                        <h3 class="settings-title">Execution Mode</h3>
+                        <p class="settings-desc">Force Offline Simulator Mode if you want to run the application entirely offline using local travel database.</p>
+                        <div class="toggle-container">
+                            <div>
+                                <h4 style="font-size: 0.95rem;">Force Offline Simulator</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Overrides any API configuration and uses localized templates</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="settings-force-offline" checked>
+                                <span class="slider-toggle"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Audio Settings -->
+                    <div class="settings-group">
+                        <h3 class="settings-title">Audio & TTS Capabilities</h3>
+                        <p class="settings-desc">Speak response messages aloud using the browser's speech synthesis engine.</p>
+                        <div class="toggle-container">
+                            <div>
+                                <h4 style="font-size: 0.95rem;">Voice Text-to-Speech</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Reads the AI agent responses using SpeechSynthesis</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="settings-tts-enabled" checked>
+                                <span class="slider-toggle"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="saveSettings()">Save Configuration</button>
+                    
+                </div>
+            </section>
+            
+        </main>
+        
+    </div>
+
+    <!-- Consulting Booking Confirmation Modal -->
+    <div id="booking-modal" class="modal-overlay">
+        <div class="booking-modal glass-panel">
+            <i class="fa-solid fa-circle-check success-icon"></i>
+            <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Consultation Requested!</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;" id="booking-modal-message">We have notified Sophia Chen. They will review your travel parameters and contact you within under 30 mins.</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeBookingModal()">Wonderful, Thanks</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript Script -->
+    <script src="app.js"></script>
+</body>
+</html>
